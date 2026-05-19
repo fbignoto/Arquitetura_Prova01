@@ -16,6 +16,12 @@ public class Atendimento {
     public void setSituacao(SituacaoAtendimento situacao) { this.situacao = situacao; }
     public SituacaoAtendimento getSituacao()              { return situacao; }
 
+    public double calcularValorFinal() {
+        double valor = servico.getValorBase();
+        if (animal.isAdotado()) valor *= 0.90;
+        return valor;
+    }
+
     public Tutor getTutor()                { return animal.getTutor(); }
     public Animal getAnimal()              { return animal; }
     public ServicoVeterinario getServico() { return servico; }
