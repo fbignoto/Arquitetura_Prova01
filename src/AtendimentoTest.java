@@ -11,6 +11,8 @@ public class AtendimentoTest {
         naoDeveCancelarAtendimentoEmAndamento();
         naoDeveCancelarAtendimentoFinalizado();
         naoDeveIniciarAtendimentoJaFinalizado();
+        deveAplicarDescontoAnimalAdotado();
+        naoDeveAplicarDescontoAnimalNaoAdotado();
 
         System.out.println("\nResultado: " + passou + " passou(aram), " + falhou + " falhou(aram).");
     }
@@ -63,9 +65,23 @@ public class AtendimentoTest {
         assertThrows("naoDeveIniciarAtendimentoJaFinalizado", () -> a.iniciar());
     }
 
+    static void deveAplicarDescontoAnimalAdotado() {
+        Tutor tutor = new Tutor("Maria Silva", "11999990000", "maria@email.com");
+        Animal animal = new Animal("Rex", "Cachorro", "Labrador", tutor, true);
+        Veterinario vet = new Veterinario("Dr. Carlos", "CRMV-12345");
+        ServicoVeterinario servico = new ServicoVeterinario("Consulta", 150.0, vet);
+        Atendimento a = new Atendimento(animal, servico);
+        assertEquals("deveAplicarDescontoAnimalAdotado", "135.0", String.valueOf(a.calcularValorFinal()));
+    }
+
+    static void naoDeveAplicarDescontoAnimalNaoAdotado() {
+        Atendimento a = novo();
+        assertEquals("naoDeveAplicarDescontoAnimalNaoAdotado", "150.0", String.valueOf(a.calcularValorFinal()));
+    }
+
     static Atendimento novo() {
         Tutor tutor = new Tutor("Maria Silva", "11999990000", "maria@email.com");
-        Animal animal = new Animal("Rex", "Cachorro", "Labrador", tutor);
+        Animal animal = new Animal("Rex", "Cachorro", "Labrador", tutor, false);
         Veterinario vet = new Veterinario("Dr. Carlos", "CRMV-12345");
         ServicoVeterinario servico = new ServicoVeterinario("Consulta", 150.0, vet);
         return new Atendimento(animal, servico);
